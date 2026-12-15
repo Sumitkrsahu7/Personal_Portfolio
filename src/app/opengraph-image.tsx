@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 import { SITE_CONFIG } from "@/data/site";
 
+export const dynamic = "force-static";
+
 export const alt = `${SITE_CONFIG.name} — ${SITE_CONFIG.role}`;
 export const size = {
   width: 1200,
@@ -62,7 +64,7 @@ export default function OpenGraphImage() {
               maxWidth: "1000px",
             }}
           >
-            Building Reliable Digital Products Through Clean Code and Thoughtful Engineering.
+            Building Digital Products with Thoughtful Engineering.
           </div>
           <div style={{ fontSize: "24px", color: "#34D399" }}>
             C# · .NET · ASP.NET Core / MVC · Angular · SQL Server · EF Core

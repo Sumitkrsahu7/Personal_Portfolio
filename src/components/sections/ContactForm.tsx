@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { SITE_CONFIG } from "@/data/site";
 import { readUtmParamsFromWindow } from "@/lib/utm";
 import {
   BUDGET_RANGES,
@@ -25,6 +26,8 @@ function isValidProjectType(
     (PROJECT_TYPES as readonly string[]).includes(value)
   );
 }
+
+const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "";
 
 export function ContactForm() {
   const [status, setStatus] = useState<SubmitStatus>({
@@ -78,23 +81,47 @@ export function ContactForm() {
 
   const onSubmit = async (values: ContactFormValues) => {
     setStatus({ type: "idle", message: "" });
+
+    // Honeypot check
+    if (values.website && values.website.trim().length > 0) {
+      setStatus({
+        type: "success",
+        message: "Thank you. Your inquiry has been received.",
+      });
+      return;
+    }
+
+    if (!CONTACT_ENDPOINT) {
+      const subject = encodeURIComponent(
+        `Project Inquiry: ${values.projectType} — ${values.name}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${values.name}\nEmail: ${values.email}\nProject Type: ${values.projectType}\nBudget: ${values.budgetRange}\n\n${values.message}`
+      );
+      const mailtoUrl = `mailto:${SITE_CONFIG.links.email.address}?subject=${subject}&body=${body}`;
+      window.open(mailtoUrl, "_self");
+      setStatus({
+        type: "error",
+        message:
+          "No external form endpoint (NEXT_PUBLIC_CONTACT_ENDPOINT) is configured for this static site yet—your default email client has been opened, or you can message me directly on Upwork.",
+      });
+      return;
+    }
+
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify(values),
       });
 
-      const data = (await response.json()) as {
-        ok?: boolean;
-        message?: string;
-      };
-
-      if (!response.ok || !data.ok) {
+      if (!response.ok) {
         setStatus({
           type: "error",
           message:
-            data.message ||
             "Could not send your message. Please verify your details or reach out via Upwork.",
         });
         return;
@@ -103,8 +130,7 @@ export function ContactForm() {
       setStatus({
         type: "success",
         message:
-          data.message ||
-          "Thank you! Your project inquiry has been sent successfully.",
+          "Thank you for reaching out. Your inquiry has been sent and I will respond shortly.",
       });
       reset({
         name: "",
