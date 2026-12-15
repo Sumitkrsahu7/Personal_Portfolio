@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" rx="24" fill="#0F131A"/>
+  <rect x="1" y="1" width="1198" height="718" rx="23" stroke="#232936" stroke-width="2"/>
+  <defs>
+    <linearGradient id="npGrad" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#0F131A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="url(#npGrad)"/>
+  <rect x="64" y="58" width="1072" height="604" rx="16" fill="#151B24" stroke="#262E3D"/>
+  <rect x="64" y="58" width="1072" height="52" rx="16" fill="#1B222D"/>
+  <circle cx="98" cy="84" r="6" fill="#374151"/>
+  <circle cx="120" cy="84" r="6" fill="#374151"/>
+  <circle cx="142" cy="84" r="6" fill="#374151"/>
+  <text x="180" y="89" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="13">NOVA PETZLIFE • ASP.NET CORE + EF CORE + SQL SERVER</text>
+  <rect x="108" y="152" width="320" height="456" rx="12" fill="#10151D" stroke="#252D3B"/>
+  <rect x="132" y="182" width="140" height="14" rx="7" fill="#34D399" fill-opacity="0.75"/>
+  <rect x="132" y="216" width="240" height="10" rx="5" fill="#2A3342"/>
+  <rect x="132" y="238" width="210" height="10" rx="5" fill="#2A3342"/>
+  <rect x="132" y="284" width="272" height="78" rx="10" fill="#171E29" stroke="#263040"/>
+  <text x="152" y="318" fill="#E5E7EB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Pet Profiles &amp; Care Records</text>
+  <text x="152" y="342" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="12">Normalized SQL Server Entities</text>
+  <rect x="132" y="382" width="272" height="78" rx="10" fill="#171E29" stroke="#263040"/>
+  <text x="152" y="416" fill="#E5E7EB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">REST API &amp; Validation</text>
+  <text x="152" y="440" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="12">Swagger + Postman Verified</text>
+  <rect x="132" y="480" width="272" height="78" rx="10" fill="#171E29" stroke="#263040"/>
+  <text x="152" y="514" fill="#E5E7EB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Service Workflows</text>
+  <text x="152" y="538" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="12">Layered ASP.NET Core / MVC</text>
+  <rect x="460" y="152" width="632" height="214" rx="12" fill="#10151D" stroke="#252D3B"/>
+  <text x="492" y="196" fill="#34D399" font-family="ui-monospace, monospace" font-size="13" letter-spacing="1.4">PROJECT ARCHITECTURE PREVIEW</text>
+  <text x="492" y="244" fill="#F3F4F6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700">NOVA PETZLIFE</text>
+  <text x="492" y="284" fill="#9CA3AF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18">Structured pet care &amp; service management web application</text>
+  <rect x="492" y="312" width="110" height="28" rx="14" fill="#0F766E" fill-opacity="0.25" stroke="#34D399" stroke-opacity="0.4"/>
+  <text x="547" y="330" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="12">C# / .NET</text>
+  <rect x="614" y="312" width="124" height="28" rx="14" fill="#1E2532" stroke="#333C4D"/>
+  <text x="676" y="330" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">SQL Server</text>
+  <rect x="750" y="312" width="116" height="28" rx="14" fill="#1E2532" stroke="#333C4D"/>
+  <text x="808" y="330" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">EF Core</text>
+  <rect x="460" y="394" width="302" height="214" rx="12" fill="#10151D" stroke="#252D3B"/>
+  <text x="490" y="438" fill="#E5E7EB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">API Endpoints</text>
+  <rect x="490" y="462" width="242" height="32" rx="6" fill="#171E29"/>
+  <text x="504" y="483" fill="#34D399" font-family="ui-monospace, monospace" font-size="12">GET  /api/pets</text>
+  <rect x="490" y="504" width="242" height="32" rx="6" fill="#171E29"/>
+  <text x="504" y="525" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="12">POST /api/services</text>
+  <rect x="490" y="546" width="242" height="32" rx="6" fill="#171E29"/>
+  <text x="504" y="567" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="12">PUT  /api/records/{id}</text>
+  <rect x="790" y="394" width="302" height="214" rx="12" fill="#10151D" stroke="#252D3B"/>
+  <text x="820" y="438" fill="#E5E7EB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Data Integrity</text>
+  <rect x="820" y="466" width="242" height="12" rx="6" fill="#232B38"/>
+  <rect x="820" y="466" width="196" height="12" rx="6" fill="#34D399" fill-opacity="0.7"/>
+  <rect x="820" y="498" width="242" height="12" rx="6" fill="#232B38"/>
+  <rect x="820" y="498" width="168" height="12" rx="6" fill="#34D399" fill-opacity="0.5"/>
+  <text x="820" y="556" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="12">Replace with real app screenshot</text>
+</svg>

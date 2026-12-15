@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" fill="none">
+  <rect width="640" height="760" rx="28" fill="#131720"/>
+  <rect x="20" y="20" width="600" height="720" rx="20" stroke="#252C3A" stroke-width="1.5"/>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#131720" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="760" rx="28" fill="url(#glow)"/>
+  <circle cx="320" cy="258" r="88" fill="#1C222E" stroke="#2E3748" stroke-width="2"/>
+  <path d="M172 560C172 478.262 238.262 412 320 412C401.738 412 468 478.262 468 560V610H172V560Z" fill="#1C222E" stroke="#2E3748" stroke-width="2"/>
+  <text x="320" y="274" text-anchor="middle" fill="#34D399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="600" letter-spacing="4">SK</text>
+  <rect x="170" y="646" width="300" height="44" rx="22" fill="#0B0E14" stroke="#252C3A"/>
+  <text x="320" y="673" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="13" letter-spacing="1.2">PORTRAIT PLACEHOLDER • REPLACE IN /PUBLIC</text>
+</svg>
