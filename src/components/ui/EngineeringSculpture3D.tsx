@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import {
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -12,6 +13,7 @@ import {
 export function EngineeringSculpture3D() {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(containerRef, { amount: 0.1 });
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -93,7 +95,7 @@ export function EngineeringSculpture3D() {
           {/* Bottom Layer: Persistence / SQL Server */}
           <motion.div
             animate={
-              prefersReducedMotion ? undefined : { z: [-48, -44, -48] }
+              prefersReducedMotion || !isInView ? undefined : { z: [-48, -44, -48] }
             }
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             style={{ transform: "translateZ(-48px)" }}
@@ -153,7 +155,9 @@ export function EngineeringSculpture3D() {
 
           {/* Top Layer: Angular / Modern Frontend */}
           <motion.div
-            animate={prefersReducedMotion ? undefined : { z: [48, 54, 48] }}
+            animate={
+              prefersReducedMotion || !isInView ? undefined : { z: [48, 54, 48] }
+            }
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             style={{ transform: "translateZ(48px)" }}
             className="absolute inset-0 border border-border-strong bg-bg-primary/80 p-3.5 shadow-xl backdrop-blur-sm"

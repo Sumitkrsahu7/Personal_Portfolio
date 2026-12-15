@@ -32,18 +32,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 : "lg:rotate-y-[3deg] lg:hover:rotate-y-0"
           }`}
         >
-          {/* Minimal Browser Chrome */}
-          <div className="flex items-center justify-between border-b border-border-subtle bg-bg-secondary px-3.5 py-2">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2 w-2 rounded-full bg-border-strong" />
-              <span className="h-2 w-2 rounded-full bg-border-strong" />
-              <span className="h-2 w-2 rounded-full bg-border-strong" />
-            </div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
-              {project.slug}.case-study
-            </span>
-          </div>
-
           <div className="relative aspect-[16/10] overflow-hidden bg-bg-secondary">
             <Image
               src={project.thumbnail}
