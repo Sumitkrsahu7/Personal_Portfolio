@@ -84,5 +84,5 @@ npm run start
 - **Technical Expertise:** Edit `src/data/skills.ts`.
 - **Experience, Process & Credibility:** Edit `src/data/experience.ts`.
 - **Images & Screenshots:**
-  - Replace `public/images/portrait-placeholder.svg` with your professional portrait (e.g. `public/images/portrait.jpg`) and update `SITE_CONFIG.portrait.src` in `src/data/site.ts`.
-  - Replace `public/images/projects/nova-petzlife.svg` and `public/images/projects/webora.svg` with real application screenshots and update `thumbnail` in `src/data/projects.ts`.
+  - Add your portrait photo at `public/images/sumit-kumar-portrait.jpeg` (the About section renders a clean `SK` fallback until the photo is placed).
+  - Replace `public/images/projects/nova-petzlife.svg` and `public/images/projects/velanture.svg` with real application screenshots and update `thumbnail` in `src/data/projects.ts`.

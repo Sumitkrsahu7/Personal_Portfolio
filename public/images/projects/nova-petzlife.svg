@@ -51,5 +51,5 @@
   <rect x="820" y="466" width="196" height="12" rx="6" fill="#34D399" fill-opacity="0.7"/>
   <rect x="820" y="498" width="242" height="12" rx="6" fill="#232B38"/>
   <rect x="820" y="498" width="168" height="12" rx="6" fill="#34D399" fill-opacity="0.5"/>
-  <text x="820" y="556" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="12">Replace with real app screenshot</text>
+  <text x="820" y="556" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="12">Layered EF Core Architecture</text>
 </svg>

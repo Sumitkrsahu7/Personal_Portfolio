@@ -50,8 +50,8 @@ export default function OpenGraphImage() {
           >
             SK
           </div>
-          <span style={{ fontSize: "24px", color: "#9CA3AF" }}>
-            {SITE_CONFIG.name} · {SITE_CONFIG.role}
+          <span style={{ fontSize: "24px", color: "#A8B7C9" }}>
+            VELANTURE · Digital Development Studio
           </span>
         </div>
 
@@ -64,10 +64,10 @@ export default function OpenGraphImage() {
               maxWidth: "1000px",
             }}
           >
-            Building Digital Products with Thoughtful Engineering.
+            Your vision. The right technology. Built with purpose.
           </div>
-          <div style={{ fontSize: "24px", color: "#34D399" }}>
-            C# · .NET · ASP.NET Core / MVC · Angular · SQL Server · EF Core
+          <div style={{ fontSize: "24px", color: "#4263EB" }}>
+            Websites · Full-Stack Applications · APIs · Cloud &amp; Databases
           </div>
         </div>
       </div>

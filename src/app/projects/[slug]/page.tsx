@@ -48,8 +48,8 @@ export default async function ProjectCaseStudyPage({
   }
 
   return (
-    <article className="py-10 sm:py-14">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <article className="py-12 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
         <Link
           href="/#work"
           className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
@@ -286,15 +286,17 @@ export default async function ProjectCaseStudyPage({
               <span>Discuss a Similar Project</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <a
-              href={SITE_CONFIG.links.upwork.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-border-strong bg-bg-card px-5 text-sm font-medium text-text-primary hover:border-accent"
-            >
-              <span>Hire on Upwork</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            {SITE_CONFIG.links.upwork.url ? (
+              <a
+                href={SITE_CONFIG.links.upwork.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-border-strong bg-bg-card px-5 text-sm font-medium text-text-primary hover:border-accent"
+              >
+                <span>Hire on Upwork</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

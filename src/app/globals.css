@@ -2,34 +2,43 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ==========================================================================
+   LIGHT MODE — VELANTURE OFFICIAL BRAND IDENTITY
+   Midnight Navy (#101D2C) × Cloud White (#F5F7FA) × Electric Cobalt (#4263EB)
+   ========================================================================== */
 :root {
-  --bg-primary: #faf9f6;
-  --bg-secondary: #f2efe9;
+  --bg-primary: #edf1f7;
+  --bg-secondary: #e2e9f2;
   --bg-card: #ffffff;
-  --text-primary: #111315;
-  --text-secondary: #434a57;
-  --text-muted: #656d7b;
-  --border-subtle: #e4e0d6;
-  --border-strong: #ccc6b8;
-  --accent: #0f766e;
-  --accent-hover: #0b5d56;
-  --accent-soft: rgba(15, 118, 110, 0.08);
-  --accent-contrast: #ffffff;
+  --text-primary: #101d2c;
+  --text-secondary: #263a50;
+  --text-muted: #52657a;
+  --border-subtle: #d3dce8;
+  --border-strong: #a8b7c9;
+  --accent: #4263eb;
+  --accent-hover: #3352cf;
+  --accent-soft: rgba(66, 99, 235, 0.09);
+  --accent-contrast: #f5f7fa;
+  --accent-warm: #101d2c;
 }
 
+/* ==========================================================================
+   DARK MODE — PRESERVED UNCHANGED
+   ========================================================================== */
 .dark {
-  --bg-primary: #0a0c10;
-  --bg-secondary: #11151c;
-  --bg-card: #141922;
-  --text-primary: #f2f4f7;
-  --text-secondary: #aeb6c4;
-  --text-muted: #7f8898;
-  --border-subtle: #212733;
-  --border-strong: #323b4d;
-  --accent: #34d399;
-  --accent-hover: #10b981;
-  --accent-soft: rgba(52, 211, 153, 0.09);
-  --accent-contrast: #05231a;
+  --bg-primary: #050507;
+  --bg-secondary: #0c0e14;
+  --bg-card: #12151f;
+  --text-primary: #f5f2eb;
+  --text-secondary: #b0b6c4;
+  --text-muted: #7b8294;
+  --border-subtle: #1d212e;
+  --border-strong: #2d3448;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --accent-contrast: #ffffff;
+  --accent-warm: #e2b478;
 }
 
 @theme inline {
@@ -45,6 +54,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
+  --color-accent-warm: var(--accent-warm);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -52,7 +62,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -66,7 +76,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 ::selection {
@@ -74,15 +84,47 @@ body {
   color: var(--accent);
 }
 
-/* Subtle architectural grid background for Hero & Case Studies */
-.bg-arch-grid {
+/* Studio atmospheric lighting — Light Mode uses Cool Cloud Mist, architectural grid & Electric Cobalt depth */
+html:not(.dark) .bg-studio-atmosphere {
   background-image:
-    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-  background-size: 48px 48px;
+    radial-gradient(circle at 76% 38%, rgba(66, 99, 235, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 18% 78%, rgba(168, 183, 201, 0.34) 0%, transparent 46%),
+    linear-gradient(to right, rgba(168, 183, 201, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 183, 201, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
 }
 
-/* 3D Perspective helpers */
+html.dark .bg-studio-atmosphere {
+  background-image:
+    radial-gradient(circle at 75% 45%, rgba(59, 130, 246, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 60% 20%, rgba(226, 180, 120, 0.08) 0%, transparent 42%);
+}
+
+/* Light-mode-only Midnight Navy anchor footer */
+html:not(.dark) .light-navy-footer {
+  background-color: #101d2c;
+  color: #f5f7fa;
+  border-color: #263a50;
+}
+
+html:not(.dark) .light-navy-footer .text-text-primary {
+  color: #f5f7fa;
+}
+
+html:not(.dark) .light-navy-footer .text-text-secondary,
+html:not(.dark) .light-navy-footer .text-text-muted {
+  color: #a8b7c9;
+}
+
+html:not(.dark) .light-navy-footer .border-border-subtle,
+html:not(.dark) .light-navy-footer .border-border-strong {
+  border-color: #263a50;
+}
+
+html:not(.dark) .light-navy-footer .bg-bg-card {
+  background-color: #17283b;
+}
+
 .preserve-3d {
   transform-style: preserve-3d;
 }

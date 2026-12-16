@@ -20,10 +20,10 @@ export interface SiteConfig {
     label: string;
   };
   links: {
-    upwork: { url: string; isPlaceholder: boolean };
-    github: { url: string; isPlaceholder: boolean };
-    linkedin: { url: string; isPlaceholder: boolean };
-    email: { address: string; isPlaceholder: boolean };
+    upwork: { url: string | null };
+    github: { url: string | null };
+    linkedin: { url: string | null };
+    email: { address: string | null };
   };
   portrait: {
     src: string;

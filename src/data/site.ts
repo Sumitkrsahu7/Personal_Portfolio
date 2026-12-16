@@ -9,46 +9,34 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const SITE_CONFIG: SiteConfig = {
-  name: "Sumit Kumar",
-  role: "Software Developer · .NET & Full-Stack",
-  headline: "Building Digital Products with Thoughtful Engineering.",
+  name: "Velanture",
+  role: "Sumit Kumar & Team · Digital Development Studio",
+  headline: "Your Vision. Our Engineering.",
   subheadline:
-    "Full-stack software developer specializing in C#, .NET, ASP.NET Core, Angular, and SQL Server—helping clients turn business requirements into clean, dependable web applications and REST APIs.",
+    "Velanture is an independent, customer-focused digital development studio that designs and builds digital experiences, websites, applications and software solutions.",
   location: "India",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sumitkumar.dev",
   availability: {
-    show: false, // Set to true once availability for freelance/Upwork contracts is confirmed
-    label: "Available for select freelance projects",
+    show: false,
+    label: "Accepting select client projects",
   },
   links: {
     upwork: {
-      url:
-        process.env.NEXT_PUBLIC_UPWORK_URL ||
-        "https://www.upwork.com/freelancers/sumit-kumar-placeholder",
-      isPlaceholder: !process.env.NEXT_PUBLIC_UPWORK_URL,
+      url: process.env.NEXT_PUBLIC_UPWORK_URL || null,
     },
     github: {
-      url:
-        process.env.NEXT_PUBLIC_GITHUB_URL ||
-        "https://github.com/sumit-kumar-placeholder",
-      isPlaceholder: !process.env.NEXT_PUBLIC_GITHUB_URL,
+      url: process.env.NEXT_PUBLIC_GITHUB_URL || null,
     },
     linkedin: {
-      url:
-        process.env.NEXT_PUBLIC_LINKEDIN_URL ||
-        "https://www.linkedin.com/in/sumit-kumar-placeholder",
-      isPlaceholder: !process.env.NEXT_PUBLIC_LINKEDIN_URL,
+      url: process.env.NEXT_PUBLIC_LINKEDIN_URL || null,
     },
     email: {
-      address:
-        process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
-        "contact@sumitkumar-placeholder.example",
-      isPlaceholder: !process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+      address: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
     },
   },
   portrait: {
-    src: "/images/portrait-placeholder.svg",
-    alt: "Sumit Kumar — Software Developer",
-    isPlaceholder: true,
+    src: "/images/sumit-kumar-portrait.jpeg",
+    alt: "Sumit Kumar — Software Engineer & Velanture Lead",
+    isPlaceholder: false,
   },
 };

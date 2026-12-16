@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
-import { SITE_CONFIG } from "@/data/site";
 import { readUtmParamsFromWindow } from "@/lib/utm";
 import {
   BUDGET_RANGES,
   contactFormSchema,
   PROJECT_TYPES,
+  TIMELINE_OPTIONS,
   type ContactFormValues,
 } from "@/lib/validation";
 
@@ -47,7 +47,9 @@ export function ContactForm() {
       name: "",
       email: "",
       projectType: PROJECT_TYPES[0],
+      preferredTech: "",
       budgetRange: BUDGET_RANGES[0],
+      timeline: TIMELINE_OPTIONS[0],
       message: "",
       website: "",
       utmSource: "",
@@ -82,7 +84,6 @@ export function ContactForm() {
   const onSubmit = async (values: ContactFormValues) => {
     setStatus({ type: "idle", message: "" });
 
-    // Honeypot check
     if (values.website && values.website.trim().length > 0) {
       setStatus({
         type: "success",
@@ -92,18 +93,10 @@ export function ContactForm() {
     }
 
     if (!CONTACT_ENDPOINT) {
-      const subject = encodeURIComponent(
-        `Project Inquiry: ${values.projectType} — ${values.name}`
-      );
-      const body = encodeURIComponent(
-        `Name: ${values.name}\nEmail: ${values.email}\nProject Type: ${values.projectType}\nBudget: ${values.budgetRange}\n\n${values.message}`
-      );
-      const mailtoUrl = `mailto:${SITE_CONFIG.links.email.address}?subject=${subject}&body=${body}`;
-      window.open(mailtoUrl, "_self");
       setStatus({
         type: "error",
         message:
-          "No external form endpoint (NEXT_PUBLIC_CONTACT_ENDPOINT) is configured for this static site yet—your default email client has been opened, or you can message me directly on Upwork.",
+          "Online form submission is currently unavailable while our inquiry endpoint is being connected. Please check back shortly.",
       });
       return;
     }
@@ -130,13 +123,15 @@ export function ContactForm() {
       setStatus({
         type: "success",
         message:
-          "Thank you for reaching out. Your inquiry has been sent and I will respond shortly.",
+          "Thank you for reaching out to Velanture. Your inquiry has been sent and we will respond shortly.",
       });
       reset({
         name: "",
         email: "",
         projectType: PROJECT_TYPES[0],
+        preferredTech: "",
         budgetRange: BUDGET_RANGES[0],
+        timeline: TIMELINE_OPTIONS[0],
         message: "",
         website: "",
       });
@@ -153,9 +148,9 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="border border-border-strong bg-bg-card p-6 sm:p-8"
+      className="border border-border-strong bg-bg-card p-5 sm:p-8"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <div>
           <label
             htmlFor="contact-name"
@@ -203,7 +198,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+      <div className="mt-4 grid gap-4 sm:mt-5 sm:grid-cols-2 sm:gap-5">
         <div>
           <label
             htmlFor="contact-project-type"
@@ -226,6 +221,24 @@ export function ContactForm() {
 
         <div>
           <label
+            htmlFor="contact-preferred-tech"
+            className="block text-sm font-medium text-text-primary"
+          >
+            Preferred Tech <span className="text-text-muted">(Optional)</span>
+          </label>
+          <input
+            id="contact-preferred-tech"
+            type="text"
+            placeholder="e.g. React, .NET, Python, or Recommend for me"
+            {...register("preferredTech")}
+            className="mt-2 w-full rounded-lg border border-border-subtle bg-bg-primary px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:mt-5 sm:grid-cols-2 sm:gap-5">
+        <div>
+          <label
             htmlFor="contact-budget"
             className="block text-sm font-medium text-text-primary"
           >
@@ -243,19 +256,39 @@ export function ContactForm() {
             ))}
           </select>
         </div>
+
+        <div>
+          <label
+            htmlFor="contact-timeline"
+            className="block text-sm font-medium text-text-primary"
+          >
+            Expected Timeline
+          </label>
+          <select
+            id="contact-timeline"
+            {...register("timeline")}
+            className="mt-2 w-full rounded-lg border border-border-subtle bg-bg-primary px-3.5 py-2.5 text-sm text-text-primary focus:border-accent focus:outline-none"
+          >
+            {TIMELINE_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-4 sm:mt-5">
         <label
           htmlFor="contact-message"
           className="block text-sm font-medium text-text-primary"
         >
-          Project Description <span className="text-accent">*</span>
+          Project Idea &amp; Goals <span className="text-accent">*</span>
         </label>
         <textarea
           id="contact-message"
           rows={4}
-          placeholder="Tell me about what you're building, your goals, timeline, and any existing stack..."
+          placeholder="No technical jargon required—describe what you want to build, who it serves, and any goals you have in mind..."
           aria-invalid={Boolean(errors.message)}
           {...register("message")}
           className="mt-2 w-full rounded-lg border border-border-subtle bg-bg-primary px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none"
@@ -267,7 +300,6 @@ export function ContactForm() {
         ) : null}
       </div>
 
-      {/* Honeypot field hidden from human users */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
@@ -297,15 +329,14 @@ export function ContactForm() {
         </div>
       ) : null}
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-6 flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
         <p className="text-xs text-text-muted">
-          Protected against spam. Details are only used to reply to your
-          inquiry.
+          No technical knowledge required—we help you choose the right stack.
         </p>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-contrast transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-accent-contrast transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {isSubmitting ? (
             <>

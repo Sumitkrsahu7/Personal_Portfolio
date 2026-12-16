@@ -1,13 +1,14 @@
 import { z } from "zod";
 
 export const PROJECT_TYPES = [
-  "Custom Full-Stack Web App",
-  ".NET / ASP.NET Core Application",
-  "REST API Development & Integration",
-  "Database Design & SQL Server",
-  "Angular / Frontend Development",
-  "Bug Fixes & Maintenance",
-  "Other",
+  "Website Development",
+  "Full-Stack Application",
+  "E-Commerce Platform",
+  "Backend & API Engineering",
+  "Database & Cloud Architecture",
+  "UI/UX & Frontend System",
+  "Maintenance & Modernization",
+  "Other / Not Sure Yet",
 ] as const;
 
 export const BUDGET_RANGES = [
@@ -16,6 +17,13 @@ export const BUDGET_RANGES = [
   "$500 – $1,500",
   "$1,500 – $3,500",
   "$3,500+",
+] as const;
+
+export const TIMELINE_OPTIONS = [
+  "Flexible",
+  "Under 1 month",
+  "1 – 3 months",
+  "3+ months",
 ] as const;
 
 export const contactFormSchema = z.object({
@@ -30,7 +38,14 @@ export const contactFormSchema = z.object({
     .email("Please enter a valid email address.")
     .max(120, "Email must be 120 characters or fewer."),
   projectType: z.enum(PROJECT_TYPES),
+  preferredTech: z
+    .string()
+    .trim()
+    .max(120, "Preferred technology must be 120 characters or fewer.")
+    .optional()
+    .default(""),
   budgetRange: z.enum(BUDGET_RANGES).optional().default("Not specified"),
+  timeline: z.enum(TIMELINE_OPTIONS).optional().default("Flexible"),
   message: z
     .string()
     .trim()

@@ -7,8 +7,8 @@ export const PROJECTS: Project[] = [
     tagline:
       "Full-stack pet care and service management web application built for structured workflows and reliable relational data handling.",
     category: "Full-Stack Web Application",
-    classification: "Personal Project",
-    status: "Case Study Ready — Live deployment & public repository pending link configuration",
+    classification: "Freelance",
+    status: "Private Deployment — Architecture & API Case Study",
     thumbnail: "/images/projects/nova-petzlife.svg",
     thumbnailAlt: "NOVA PETZLIFE application architecture preview",
     techStack: [
@@ -80,28 +80,28 @@ export const PROJECTS: Project[] = [
       "Verified API endpoints and request/response contracts using Swagger and Postman.",
       "Note: Production traffic metrics and public deployment URLs are not listed until a live environment is connected.",
     ],
-    contactProjectType: ".NET / ASP.NET Core Application",
+    contactProjectType: "Full-Stack Application",
     links: {
       liveDemo: {
         url: null,
-        label: "Live demo not publicly deployed yet",
+        label: "Private deployment",
       },
       repository: {
         url: null,
-        label: "Source repository link pending verification",
+        label: "Private repository",
       },
     },
   },
   {
-    slug: "webora",
-    title: "WEBORA",
+    slug: "velanture",
+    title: "VELANTURE",
     tagline:
-      "Decoupled full-stack web platform pairing a modular Angular client with typed ASP.NET Core REST APIs and SQL Server.",
-    category: "Web Platform & API Architecture",
+      "Decoupled full-stack web platform and studio foundation pairing a modular Angular client with typed ASP.NET Core REST APIs and SQL Server.",
+    category: "Studio Platform & API Architecture",
     classification: "Personal Project",
-    status: "Case Study Ready — Live deployment & public repository pending link configuration",
-    thumbnail: "/images/projects/webora.svg",
-    thumbnailAlt: "WEBORA full-stack web platform preview",
+    status: "Private Deployment — Architecture & API Case Study",
+    thumbnail: "/images/projects/velanture.svg",
+    thumbnailAlt: "VELANTURE full-stack web platform preview",
     techStack: [
       "Angular",
       "TypeScript",
@@ -171,15 +171,15 @@ export const PROJECTS: Project[] = [
       "Validated API endpoints and payload contracts with Postman.",
       "Note: Public demo and repository links can be added in src/data/projects.ts once published.",
     ],
-    contactProjectType: "Custom Full-Stack Web App",
+    contactProjectType: "Website Development",
     links: {
       liveDemo: {
         url: null,
-        label: "Live demo not publicly deployed yet",
+        label: "Private deployment",
       },
       repository: {
         url: null,
-        label: "Source repository link pending verification",
+        label: "Private repository",
       },
     },
   },

@@ -33,8 +33,8 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.role}`,
-    template: `%s | ${SITE_CONFIG.name}`,
+    default: `Velanture — Digital Development Studio | Sumit Kumar`,
+    template: `%s | Velanture`,
   },
   description: SITE_CONFIG.subheadline,
   alternates: {
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_CONFIG.siteUrl,
-    siteName: SITE_CONFIG.name,
-    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.role}`,
+    siteName: "Velanture",
+    title: `Velanture — Your Vision. Our Engineering.`,
     description: SITE_CONFIG.subheadline,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.role}`,
+    title: `Velanture — Your Vision. Our Engineering.`,
     description: SITE_CONFIG.subheadline,
   },
 };

@@ -1,63 +1,72 @@
 import { EXPERIENCE_TIMELINE } from "@/data/experience";
 import { Reveal } from "@/components/ui/MotionPrimitives";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export function ExperienceSection() {
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="border-b border-border-subtle py-14 sm:py-16"
+      className="border-b border-border-subtle bg-bg-primary py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <SectionHeader
-            id="experience-heading"
-            eyebrow="Experience & Education"
-            title="Professional Journey & Academic Foundation"
-            description="A verified timeline of employment, internship experience, and engineering education—distinct from personal projects."
-          />
+          <div className="grid gap-5 pb-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+                Personal Profile · Sumit Kumar
+              </p>
+              <h2
+                id="experience-heading"
+                className="mt-2.5 text-3xl font-bold tracking-tight text-text-primary sm:text-5xl"
+              >
+                Career &amp;{" "}
+                <span className="font-serif font-normal italic text-accent-warm">
+                  Education
+                </span>
+              </h2>
+            </div>
+            <p className="text-sm leading-relaxed text-text-secondary lg:col-span-5 lg:text-base">
+              Verified full-time employment at Cognizant, internship history,
+              and academic background—kept distinct from Velanture freelance
+              work.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="relative mt-10 space-y-8 border-l border-border-strong pl-6 sm:pl-8">
+        <div className="grid gap-5 md:grid-cols-3">
           {EXPERIENCE_TIMELINE.map((item, index) => (
             <Reveal key={item.id} delay={index * 0.04}>
-              <article className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 border border-accent bg-bg-primary sm:-left-[37px]"
-                />
-
-                <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
-                  <div>
+              <article className="flex h-full flex-col justify-between border border-border-subtle bg-bg-card p-6">
+                <div>
+                  <div className="flex items-center justify-between border-b border-border-subtle pb-3.5">
                     <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
                       {item.type}
                     </span>
-                    <h3 className="mt-1 text-lg font-semibold text-text-primary sm:text-xl">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-text-secondary">
-                      {item.organization} · {item.location}
-                    </p>
+                    <span className="font-mono text-[11px] text-text-muted">
+                      {item.period}
+                    </span>
                   </div>
 
-                  <span className="font-mono text-xs text-text-muted">
-                    {item.period}
-                  </span>
+                  <h3 className="mt-4 text-lg font-bold text-text-primary sm:text-xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 font-serif text-base italic text-accent-warm">
+                    {item.organization} · {item.location}
+                  </p>
+
+                  <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                    {item.description}
+                  </p>
                 </div>
 
-                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-text-secondary">
-                  {item.description}
-                </p>
-
-                <ul className="mt-3 space-y-1.5">
+                <ul className="mt-4 space-y-1.5 border-t border-border-subtle pt-4">
                   {item.highlights.map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex items-start gap-2.5 text-xs leading-relaxed text-text-muted sm:text-sm"
+                      className="flex items-start gap-2 text-xs leading-relaxed text-text-muted"
                     >
                       <span
-                        className="mt-2 h-1 w-1 shrink-0 bg-accent"
+                        className="mt-1.5 h-1 w-1 shrink-0 bg-accent"
                         aria-hidden="true"
                       />
                       <span>{highlight}</span>

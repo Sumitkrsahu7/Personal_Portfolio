@@ -1,32 +1,43 @@
 import { CREDIBILITY_SIGNALS } from "@/data/experience";
 import { Reveal } from "@/components/ui/MotionPrimitives";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export function CredibilitySection() {
   return (
     <section
       id="standards"
       aria-labelledby="standards-heading"
-      className="border-b border-border-subtle py-14 sm:py-16"
+      className="border-b border-border-subtle bg-bg-primary py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <SectionHeader
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            Engineering Standards
+          </p>
+          <h2
             id="standards-heading"
-            eyebrow="Engineering Standards"
-            title="What Clients Can Expect"
-            description="No fabricated testimonials or inflated metrics—just disciplined engineering habits and documented delivery."
-          />
+            className="mt-3 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl"
+          >
+            Built on{" "}
+            <span className="font-serif font-normal italic text-accent-warm">
+              Verifiable
+            </span>{" "}
+            Practices
+          </h2>
         </Reveal>
 
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {CREDIBILITY_SIGNALS.map((signal, index) => (
             <Reveal key={signal.title} delay={index * 0.04}>
-              <div className="border-t-2 border-accent/60 pt-4">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
-                  {signal.category}
-                </p>
-                <h3 className="mt-2 text-base font-semibold text-text-primary">
+              <div className="border-t-2 border-accent pt-5">
+                <div className="flex items-baseline justify-between">
+                  <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
+                    {signal.category}
+                  </span>
+                  <span className="font-serif text-2xl italic text-text-muted">
+                    0{index + 1}
+                  </span>
+                </div>
+                <h3 className="mt-3 text-lg font-semibold text-text-primary">
                   {signal.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">

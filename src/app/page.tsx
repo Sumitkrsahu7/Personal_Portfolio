@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { CredibilitySection } from "@/components/sections/CredibilitySection";
@@ -10,11 +12,14 @@ import { SkillsSection } from "@/components/sections/SkillsSection";
 import { SITE_CONFIG } from "@/data/site";
 
 export default function HomePage() {
+  const hasPortrait = fs.existsSync(
+    path.join(process.cwd(), "public/images/sumit-kumar-portrait.jpeg")
+  );
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: SITE_CONFIG.name,
-    jobTitle: SITE_CONFIG.role,
+    name: "Sumit Kumar",
+    jobTitle: "Software Engineer",
     url: SITE_CONFIG.siteUrl,
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -24,18 +29,10 @@ export default function HomePage() {
       "@type": "Organization",
       name: "Cognizant",
     },
-    knowsAbout: [
-      "C#",
-      ".NET",
-      "ASP.NET Core",
-      "ASP.NET MVC",
-      "Angular",
-      "SQL Server",
-      "Entity Framework Core",
-      "REST APIs",
-      "Swagger",
-      "Postman",
-    ],
+    brand: {
+      "@type": "Organization",
+      name: "Velanture",
+    },
   };
 
   return (
@@ -48,7 +45,7 @@ export default function HomePage() {
       <ProjectsSection />
       <ServicesSection />
       <SkillsSection />
-      <AboutSection />
+      <AboutSection hasPortrait={hasPortrait} />
       <ExperienceSection />
       <ProcessSection />
       <CredibilitySection />
